@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>♥ เพลง ตำรวจคนไต (ไตหลวง, ไตลื้อ, ฯลฯ)</title>
+  <style>
+    :root{
+      --bg:#120608;
+      --panel:#1b0a0d;
+      --panel2:#230c10;
+      --maroon:#6b0f1a;
+      --maroon2:#8b1422;
+      --gold:#d8b56a;
+      --text:#f3e9ea;
+      --muted:#cdb9bb;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(1200px 700px at 18% -10%, rgba(139,20,34,.35), transparent 60%),
+        radial-gradient(900px 600px at 82% 0%, rgba(216,181,106,.15), transparent 55%),
+        radial-gradient(1000px 700px at 50% 120%, rgba(107,15,26,.35), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.65;
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:22px}
+    .hero{
+      background: linear-gradient(180deg, rgba(107,15,26,.40), rgba(27,10,13,.92));
+      border:1px solid rgba(216,181,106,.16);
+      border-radius:18px;
+      padding:18px 16px;
+    }
+    h1{margin:0 0 6px 0;font-size:1.35rem}
+    .sub{margin:0;color:var(--muted);font-size:.98rem}
+    .card{
+      margin-top:14px;
+      background: linear-gradient(180deg, rgba(35,12,16,.95), rgba(27,10,13,.92));
+      border:1px solid rgba(216,181,106,.14);
+      border-radius:16px;
+      padding:14px;
+    }
+    h2{margin:0 0 10px 0;font-size:1.05rem;color:#ffecc2}
+    .toolbar{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin:10px 0 12px;
+    }
+    .btn, button{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid rgba(216,181,106,.25);
+      background: linear-gradient(180deg, rgba(139,20,34,.85), rgba(107,15,26,.85));
+      color:var(--text);
+      text-decoration:none;
+      font-weight:750;
+      cursor:pointer;
+    }
+    button.secondary{
+      background: linear-gradient(180deg, rgba(216,181,106,.22), rgba(216,181,106,.10));
+      border:1px solid rgba(216,181,106,.22);
+      color:#ffecc2;
+      font-weight:800;
+    }
+    button.ghost{
+      background: transparent;
+      border:1px solid rgba(216,181,106,.18);
+      color: var(--muted);
+      font-weight:750;
+    }
+    .btn:hover, button:hover{filter:brightness(1.05)}
+    .lyrics{
+      background: rgba(0,0,0,.15);
+      border:1px solid rgba(216,181,106,.10);
+      border-radius:12px;
+      padding:12px;
+    }
+    pre{
+      margin:0;
+      white-space:pre-wrap;
+      word-break:break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size:.97rem;
+      color:#f6ecec;
+    }
+    .note{color:var(--muted);font-size:.92rem;margin-top:10px}
+    .links{display:grid;gap:10px}
+    .linkbox{
+      border:1px solid rgba(216,181,106,.18);
+      background: rgba(0,0,0,.18);
+      border-radius:14px;
+      padding:12px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .url{color:rgba(243,233,234,.75);font-size:.92rem;word-break:break-all}
+    .badge{
+      display:inline-block;
+      margin-left:8px;
+      padding:3px 10px;
+      border-radius:999px;
+      border:1px solid rgba(216,181,106,.18);
+      background: rgba(216,181,106,.08);
+      color:#ffecc2;
+      font-size:.84rem;
+      vertical-align:middle;
+      letter-spacing:.2px;
+    }
+    footer{
+      margin:14px 0 6px;
+      text-align:center;
+      color:rgba(243,233,234,.65);
+      font-size:.86rem
+    }
+    #toast{
+      position:fixed;
+      left:50%;
+      bottom:18px;
+      transform:translateX(-50%);
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(0,0,0,.55);
+      border:1px solid rgba(216,181,106,.22);
+      color:#ffecc2;
+      font-weight:800;
+      backdrop-filter: blur(8px);
+      z-index:9999;
+      opacity:0;
+      transition: opacity .18s ease;
+      pointer-events:none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>♥ เพลง “ตำรวจคนไต (ไตหลวง, ไตลื้อ, ฯลฯ)” 👮‍♂️🩸🛡️</h1>
+      <p class="sub">เนื้อเพลงอักษรไทย + อักษรไต • มี “เสียงอ่าน” (TTS) พร้อมลิ้งค์ฟังเพลง 6 แบบ 🎧✨</p>
+    </section>
+
+    <section class="card">
+      <h2>🇹🇭 เนื้อเพลงไทย ✍️ <span class="badge">กดปุ่มเพื่อให้มือถืออ่าน</span></h2>
+      <div class="toolbar">
+        <button onclick="speakThai()">🔊 อ่านไทย</button>
+        <button class="ghost" onclick="stopSpeak()">⏹️ หยุด</button>
+        <button class="secondary" onclick="copyText('thaiLyrics')">📋 คัดลอก</button>
+      </div>
+      <div class="lyrics">
+        <pre id="thaiLyrics">เกียรติตำรวจ คนไต 
+เราไม่ใช่ พวกสแกมเมอร์ 
+ต่างซื่อตรง ไม่รับสินบนโจร 
+ตั้งด่านเก็บส่วย เราไม่ทำ
+บ่อน มวย แก๊งคอลฯ ล้มมันพลัน 
+เข้าประจัญ ผู้ร้าย ยา ม้า ซ่อง 
+ช่วยประชาชน 
+ปกป้องกฎหมาย
+ใครแก๊งผู้ร้าย 
+ฆ่าตายเรื่อยมา 
+ค้ามนุษย์ เราเชือด 
+ค้าของเถื่อน เราตี 
+นายดีๆ เราเชียร์ ให้ได้ดี 
+ถ้าคนไม่ดี
+จรลีสู่นรกโลกันต์ 
+ปราบโจรให้วอดวาย 
+แก๊งเทาๆ เอาไว้ใย ตำรวจไต
+ต้องปราบปราม ให้สิ้นสงสัย
+โจรผู้ร้าย กลัวจนขี้หักใน 
+เราอยู่ไหน สะดุ้งหวั่นไหวหวาดกลัว
+ปราบโจรสีกากี ให้แสบสันต์ 
+พวกเดียวกัน เรายิ่งขยัน จับไว
+มาเฟียยิ่งใหญ่นั้น
+เราส่งเกิดใหม่ทุกวัน
+เหี้ยมกว่าเสือนั้น ตำรวจไต</pre>
+      </div>
+      <div class="note">📝 ถ้าปุ่มเสียงอ่านไม่ทำงาน ให้เปิดด้วย Chrome และลองกด 1 ครั้งก่อน (บางเครื่องต้องให้ผู้ใช้กดเพื่อเริ่มเสียง)</div>
+    </section>
+
+    <section class="card">
+      <h2>🏔️ เนื้อเพลงอักษรไต + คำอ่านไทย 🧾 <span class="badge">เสียงอ่านจะอ่าน “คำอ่านไทย”</span></h2>
+      <div class="toolbar">
+        <button onclick="speakTaiReading()">🔊 อ่านคำอ่าน (ไต)</button>
+        <button class="ghost" onclick="stopSpeak()">⏹️ หยุด</button>
+        <button class="secondary" onclick="copyText('taiBlock')">📋 คัดลอก (ทั้งบล็อก)</button>
+      </div>
+      <div class="lyrics">
+        <pre id="taiBlock">ၵုင်ႇမုၼ်ႇပလိၵ်ႈ တႆး 
+กุ่ง มุ่น ปะ ลิก ไต๊
+
+ႁဝ်းဢမ်ႇၸႂ်ႈ ၸုမ်းသၵႅမ်ႇမႃႇ 
+เฮ้า อ่ำ ใจ้ จุ๊ม สะ แกม ม่า
+
+ဢွၼ်ၵၼ်သိုဝ်ႈ ဢမ်ႇၵိၼ်သိၼ်ပူၼ်းၸုၼ်
+ออน กัน ซื่อ อ่ำ กิน สิน ป๊น จน
+
+တင်ႇၵဵၵ်ႉၵိၼ်သွႆႇ ႁဝ်းဢမ်ႇႁဵတ်း 
+ตึ่ง เก็ก กิน ส่อย เฮ้า อ่ำ เฮ็ด
+
+ဝူင်း ၽိုင်ႈ ၵႅင်းၶေႃး လူမ်ႉမၼ်းၵမ်း 
+ว้ง ผึ่ง แก๊ง คอ ล้ม มัน กั๊ม
+
+တိုၵ်းၽူႈႁၢႆႉ ယႃႈ မႃႉ ၸွင်ႈ 
+ตึก ผู้ ฮ่าย ย่า ม่า จ่อง
+
+ၸွႆႈထႅမ်ပူင်ႇၼ် 
+จ่อย แถ๋ม ป่ง กึ๋น
+
+ပၵ်းပိူင်မၢႆမီႈ 
+ปั๊ก เปิง หมาย มี่
+
+ၽႂ်ပဵၼ်ၽူႈႁၢႆႉ 
+ไผ เป๋น ผู้ ฮ่าย
+
+ၶႃႈတၢႆဝႆႉယူႇ 
+ข้า ตาย ไว้ ยู่
+
+ၵႃႉၵူၼ်း ႁဝ်းပၢတ်ႇ 
+ก้า กู้น เฮ้า ปาด
+
+ၵႃႉၶူဝ်းထဵၼ် ႁဝ်းတီး 
+ก้า โข เทิน เฮ้า ตี๋
+
+ၼၢႆးလီလီ ႁဝ်းၸွႆႈ ႁႂ်ႈလႆႈလီ 
+นาย ลี ลี เฮ้า จ่อย ไห้ ไล้ ลี
+
+သင်ၼၢႆးဢပရီႇ 
+สัง นาย อะ ปะ รี
+
+ၵႂႃႇၸူးၼရူၵ်ႉလေႃးၵၼ်ႇ 
+กว่า จู๊ นะ ร๊ก ล้อ กั่น
+
+ပရၢပ်ႇၸုၼ်ႁႂ်ႈวၢႆးဝွတ်ႈ 
+ปราบ จน ไห้ ว้าย ว็อด
+
+ၸုမ်းလမ်လမ် ဝႆႉႁဵတ်းသင် ပလိၵ်ႈတႆး? 
+จุ๊ม ลำ ลำ ไว้ เฮ็ด สัง ปะ ลิก ไต๊?
+
+တေႃႉတေႉပရၢပ်ႇ ႁႂ်ႈသဵင်ႈတွင်းၸႂ် 
+ต๊าะ เต๊ะ ปราบ ไห้ เสี้ยง ต๊อง ใจ๋
+
+ၽူႈလူႉႁၢႆႉ ၵူဝ်တေႃႇၶီႈႁၵ်းၼႂ် 
+ผู้ ลุ ฮ่าย โก ต่อ ขี้ ฮัก ใน
+
+ႁဝ်းယူႇတီႈလႂ် တူၵ်းၸႂ်ၵူဝ်ႁေ 
+เฮ้า ยู่ ตี้ ไหล ต๊ก ใจ๋ โก เฮ
+
+ပရၢပ်ႇၸုၼ်သိူဝ်ႈၵႃႇၵီႇ ႁႂ်ႈၶူပ်းၸႂ် 
+ปราบ จน เสื้อ ก่า กี ไห้ ค้บ ใจ๋
+
+သီႇမိူၼ်ၵၼ် ႁဝ်းယိင်ႇၶတ်းၸႂ် တိယဵတ်း 
+สี เหมือน กัน เฮ้า ยิ่ง ขัด ใจ๋ ติ เย็ก
+
+မႃႇၾီယႃႇလူင်ၼၼ်ႉ 
+มา ฟี ย่า ลง นั้น
+
+ႁဝ်းသူင်ႇၵိူတ်ႇမႂ်ႇၵူႈဝၼ်း 
+เฮ้า สุ่ง เกิด ใหม่ กู้ วัน
+
+ႁၢႆႉလိူဝ်သိူจတ ပလိၵ်ႈတႆး 
+ฮ่าย เหลือ เสอ นั้น ปะ ลิก ไต๊</pre>
+      </div>
+      <pre id="taiReading" style="display:none">กุ่ง มุ่น ปะ ลิก ไต๊
+
+เฮ้า อ่ำ ใจ้ จุ๊ม สะ แกม ม่า
+
+ออน กัน ซื่อ อ่ำ กิน สิน ป๊น จน
+
+ตึ่ง เก็ก กิน ส่อย เฮ้า อ่ำ เฮ็ด
+
+ว้ง ผึ่ง แก๊ง คอ ล้ม มัน กั๊ม
+
+ตึก ผู้ ฮ่าย ย่า ม่า จ่อง
+
+จ่อย แถ๋ม ป่ง กึ๋น
+
+ปั๊ก เปิง หมาย มี่
+
+ไผ เป๋น ผู้ ฮ่าย
+
+ข้า ตาย ไว้ ยู่
+
+ก้า กู้น เฮ้า ปาด
+
+ก้า โข เทิน เฮ้า ตี๋
+
+นาย ลี ลี เฮ้า จ่อย ไห้ ไล้ ลี
+
+สัง นาย อะ ปะ รี
+
+กว่า จู๊ นะ ร๊ก ล้อ กั่น
+
+ปราบ จน ไห้ ว้าย ว็อด
+
+จุ๊ม ลำ ลำ ไว้ เฮ็ด สัง ปะ ลิก ไต๊?
+
+ต๊าะ เต๊ะ ปราบ ไห้ เสี้ยง ต๊อง ใจ๋
+
+ผู้ ลุ ฮ่าย โก ต่อ ขี้ ฮัก ใน
+
+เฮ้า ยู่ ตี้ ไหล ต๊ก ใจ๋ โก เฮ
+
+ปราบ จน เสื้อ ก่า กี ไห้ ค้บ ใจ๋
+
+สี เหมือน กัน เฮ้า ยิ่ง ขัด ใจ๋ ติ เย็ก
+
+มา ฟี ย่า ลง นั้น
+
+เฮ้า สุ่ง เกิด ใหม่ กู้ วัน
+
+ฮ่าย เหลือ เสอ นั้น ปะ ลิก ไต๊</pre>
+      <div class="note">🔊 “อ่านคำอ่าน (ไต)” จะอ่านจากส่วนคำอ่านไทย เพื่อให้ TTS ทำงานได้เสถียรกว่า (บางเครื่องไม่มีเสียงสำหรับอักษรไตโดยตรง)</div>
+    </section>
+
+    <section class="card">
+      <h2>🎧 ลิ้งค์ฟังเพลง 6 แบบ 🔥 <span class="badge">Suno</span></h2>
+      <div class="links">
+        <div class="linkbox">
+          <div>♥ แบบที่ 1 🎵<div class="url">https://suno.com/s/5jZ3yMaB1pFtU9XC</div></div>
+          <a class="btn" href="https://suno.com/s/5jZ3yMaB1pFtU9XC" target="_blank" rel="noopener">▶️ กดฟัง</a>
+        </div>
+        <div class="linkbox">
+          <div>♥ แบบที่ 2 🎶<div class="url">https://suno.com/s/K0jUYyWloXXm2QQJ</div></div>
+          <a class="btn" href="https://suno.com/s/K0jUYyWloXXm2QQJ" target="_blank" rel="noopener">▶️ กดฟัง</a>
+        </div>
+        <div class="linkbox">
+          <div>♥ แบบที่ 3 🎧<div class="url">https://suno.com/s/wEYx0pamj1mZ4nBC</div></div>
+          <a class="btn" href="https://suno.com/s/wEYx0pamj1mZ4nBC" target="_blank" rel="noopener">▶️ กดฟัง</a>
+        </div>
+        <div class="linkbox">
+          <div>♥ แบบที่ 4 🔥<div class="url">https://suno.com/s/q1uaFPpDWHNreSrw</div></div>
+          <a class="btn" href="https://suno.com/s/q1uaFPpDWHNreSrw" target="_blank" rel="noopener">▶️ กดฟัง</a>
+        </div>
+        <div class="linkbox">
+          <div>♥ แบบที่ 5 ⚡<div class="url">https://suno.com/s/IbcEiVEWlxZc4Gco</div></div>
+          <a class="btn" href="https://suno.com/s/IbcEiVEWlxZc4Gco" target="_blank" rel="noopener">▶️ กดฟัง</a>
+        </div>
+        <div class="linkbox">
+          <div>♥ แบบที่ 6 🩸<div class="url">https://suno.com/s/dXPWfOpbfkoqx4Yg</div></div>
+          <a class="btn" href="https://suno.com/s/dXPWfOpbfkoqx4Yg" target="_blank" rel="noopener">▶️ กดฟัง</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>👮‍♂️🩸 “ตำรวจคนไต” • ความกล้าหาญ • ความซื่อตรง • ปกป้องกฎหมาย 🛡️✨</footer>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    function stopSpeak(){
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function speak(text, lang){
+      if (!('speechSynthesis' in window)) {
+        alert("อุปกรณ์/เบราว์เซอร์นี้ไม่รองรับเสียงอ่าน (TTS) ครับ");
+        return;
+      }
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang || "th-TH";
+      u.rate = 0.95;
+      u.pitch = 1.0;
+      u.volume = 1.0;
+
+      const voices = window.speechSynthesis.getVoices?.() || [];
+      const want = (u.lang || "").toLowerCase();
+      const match = voices.find(v => (v.lang || "").toLowerCase() === want)
+                 || voices.find(v => (v.lang || "").toLowerCase().startsWith("th"));
+      if (match) u.voice = match;
+
+      window.speechSynthesis.speak(u);
+    }
+
+    function speakThai(){
+      stopSpeak();
+      const text = document.getElementById("thaiLyrics").innerText;
+      speak(text, "th-TH");
+      toast("กำลังอ่านเนื้อไทย 🔊");
+    }
+
+    function speakTaiReading(){
+      stopSpeak();
+      const text = document.getElementById("taiReading").innerText;
+      speak(text, "th-TH");
+      toast("กำลังอ่านคำอ่าน (ไต) 🔊");
+    }
+
+    function copyText(id){
+      const el = document.getElementById(id);
+      const text = el?.innerText || "";
+      navigator.clipboard.writeText(text).then(()=>{
+        toast("คัดลอกแล้ว ✅");
+      }).catch(()=>{
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        toast("คัดลอกแล้ว ✅");
+      });
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+    }
+
+    let toastTimer;
+    function toast(msg){
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.opacity = "1";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(()=>{ t.style.opacity = "0"; }, 1400);
+    }
+  </script>
+</body>
+</html>
